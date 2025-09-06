@@ -16,9 +16,11 @@ const Navbar = () => {
     }, []);
 
     const navLinks = [
+        { to: "about", name: "About" },
         { to: "products", name: "Features" },
-        { to: "about", name: "About The Project" },
+        { to: "special-product", name: "Specials" },
         { to: "team", name: "The Team" },
+        { to: "promo-banner", name: "Offers" }, 
         { to: "contact", name: "Contact" }
     ];
 
@@ -31,7 +33,18 @@ const Navbar = () => {
                 <ul className={nav ? 'nav-menu active' : 'nav-menu'}>
                     {navLinks.map((link) => (
                         <li className="nav-item" key={link.to}>
-                            <Link to={link.to} smooth={true} duration={500} spy={true} exact='true' offset={-80} className="nav-link" onClick={() => setNav(false)}>{link.name}</Link>
+                            <Link 
+                                to={link.to} 
+                                smooth={true} 
+                                duration={500} 
+                                spy={true} 
+                                exact='true' 
+                                offset={-80} 
+                                className="nav-link" 
+                                onClick={() => setNav(false)}
+                            >
+                                {link.name}
+                            </Link>
                         </li>
                     ))}
                 </ul>
